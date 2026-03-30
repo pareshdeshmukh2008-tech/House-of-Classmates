@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>House of Classmates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS CUSTOM PROPERTIES ===== */
+    :root {
+      --color-primary: #ECEC75;
+      --color-primary-dark: #e6e67c;
+      --color-black: #0f172a;
+      --color-white: #ffffff;
+      --font-serif: 'Crimson Text', 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+      --background: 0 0% 100%;
+      --foreground: 0 0% 3.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 0 0% 3.9%;
+      --primary: 0 0% 9%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 0 0% 96.1%;
+      --secondary-foreground: 0 0% 9%;
+      --muted: 0 0% 96.1%;
+      --muted-foreground: 0 0% 45.1%;
+      --accent: 0 0% 96.1%;
+      --accent-foreground: 0 0% 9%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 0 0% 89.8%;
+      --input: 0 0% 89.8%;
+      --ring: 0 0% 3.9%;
+      --radius: 0.5rem;
+    }
+
+    /* ===== RESET ===== */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: ui-sans-serif, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; line-height: inherit; }
+    h1,h2,h3,h4,h5,h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+    a { color: inherit; text-decoration: inherit; }
+    b, strong { font-weight: bolder; }
+    ol, ul, menu { list-style: none; margin: 0; padding: 0; }
+    button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+    button, select { text-transform: none; }
+    button, input:where([type='button']), input:where([type='reset']), input:where([type='submit']) { -webkit-appearance: button; background-color: transparent; background-image: none; }
+    button, [role="button"] { cursor: pointer; }
+    img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; }
+    img, video { max-width: 100%; height: auto; }
+    p { margin: 0; }
+
+    /* ===== GLOBAL STYLES ===== */
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    html { scroll-behavior: smooth; }
+
+    .App { min-height: 100vh; position: relative; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .serif-text {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      background-color: rgba(255,255,255,0.8);
+      backdrop-filter: blur(4px);
+    }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    @media (min-width: 1024px) { .header-inner { padding: 0 3rem; } }
+    .header-row { display: flex; align-items: center; justify-content: space-between; height: 5rem; }
+    .logo h1 { font-size: 1.5rem; font-weight: 700; color: #000; cursor: pointer; }
+    @media (min-width: 1024px) { .logo h1 { font-size: 1.875rem; } }
+    .desktop-nav { display: none; align-items: center; gap: 2rem; }
+    @media (min-width: 1024px) { .desktop-nav { display: flex; } }
+    .nav-link { position: relative; font-size: 1rem; font-weight: 500; color: rgb(55 65 81); transition: color 0.2s ease; background: none; border: none; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background-color: var(--color-black); transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .btn-primary { background: var(--color-black); color: white; border: none; border-radius: 6px; font-weight: 600; padding: 0.5rem 1rem; font-size: 0.875rem; transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; }
+    .btn-primary:hover { background: #1e293b; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .btn-secondary { background: transparent; color: var(--color-black); border: 2px solid var(--color-black); border-radius: 6px; font-weight: 600; transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-secondary:hover { background: var(--color-black); color: white; transform: translateY(-2px); }
+    .mobile-menu-btn { display: block; padding: 0.5rem; background: none; border: none; }
+    @media (min-width: 1024px) { .mobile-menu-btn { display: none; } }
+
+    /* ===== HERO ===== */
+    .hero-section { background-color: var(--color-primary); padding-top: 80px; position: relative; min-height: 100vh; display: flex; align-items: center; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 6rem 1.5rem; }
+    @media (min-width: 1024px) { .container { padding-left: 3rem; padding-right: 3rem; } }
+    .hero-grid { display: grid; gap: 4rem; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: repeat(2, 1fr); } }
+    .hero-title { font-size: 3.75rem; font-weight: 700; margin-bottom: 2rem; color: #000; line-height: 1.1; letter-spacing: -0.02em; }
+    @media (min-width: 1024px) { .hero-title { font-size: 4.5rem; } }
+    .hero-subtitle { font-size: 1.25rem; color: rgb(55 65 81); margin-bottom: 3rem; line-height: 1.6; }
+    @media (min-width: 1024px) { .hero-subtitle { font-size: 1.5rem; } }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem; }
+    .btn-hero-primary { background: var(--color-black); color: white; border: none; border-radius: 6px; font-weight: 600; padding: 1.5rem 2rem; font-size: 1.125rem; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn-hero-primary:hover { background: #1e293b; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .btn-hero-secondary { background: transparent; color: var(--color-black); border: 2px solid var(--color-black); border-radius: 6px; font-weight: 600; padding: 1.5rem 2rem; font-size: 1.125rem; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+    .btn-hero-secondary:hover { background: var(--color-black); color: white; transform: translateY(-2px); }
+    .info-cards { display: grid; gap: 1rem; }
+    @media (min-width: 640px) { .info-cards { grid-template-columns: repeat(3, 1fr); } }
+    .info-card { background-color: rgba(255,255,255,0.6); backdrop-filter: blur(4px); border-radius: 0.5rem; padding: 1rem; display: flex; align-items: center; gap: 0.75rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .info-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .icon-wrapper { background: #000; color: white; padding: 0.5rem; border-radius: calc(0.5rem - 2px); }
+    .icon-wrapper svg { width: 1.25rem; height: 1.25rem; }
+    .info-label { font-size: 0.75rem; color: rgb(75 85 99); }
+    .info-value { font-weight: 600; font-size: 0.875rem; }
+    .hero-image-wrapper { background-color: rgba(255,255,255,0.4); backdrop-filter: blur(4px); border-radius: 1rem; padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); transition: transform 0.3s ease; position: relative; }
+    .hero-image-wrapper:hover { transform: translateY(-4px); }
+    .hero-image-wrapper img { border-radius: 0.75rem; width: 100%; height: 500px; object-fit: cover; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); }
+    .floating-badge { animation: float 3s ease-in-out infinite; position: absolute; bottom: -1.5rem; left: -1.5rem; background: #000; color: white; padding: 1rem 2rem; border-radius: 0.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+    .floating-badge p:first-child { font-size: 0.875rem; font-weight: 500; }
+    .floating-badge p:last-child { font-size: 1.5rem; font-weight: 700; }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+
+    /* ===== MENU SECTION ===== */
+    .menu-section { padding: 6rem 0; background: white; }
+    .section-container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    @media (min-width: 1024px) { .section-container { padding: 0 3rem; } }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-title { font-size: 3rem; font-weight: 700; margin-bottom: 1.5rem; color: #000; }
+    @media (min-width: 1024px) { .section-title { font-size: 3.75rem; } }
+    .section-subtitle { font-size: 1.25rem; color: rgb(75 85 99); max-width: 42rem; margin: 0 auto; }
+    .filter-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 3rem; }
+    .tabs-scroll { overflow-x: auto; padding-bottom: 1rem; }
+    .tabs-list { display: inline-flex; background: rgb(243 244 246); padding: 0.5rem; border-radius: 0.5rem; margin-bottom: 3rem; white-space: nowrap; }
+    .tab-btn { display: inline-flex; align-items: center; justify-content: center; border: none; background: transparent; font-weight: 500; border-radius: calc(0.5rem - 2px); padding: 0.75rem 1.5rem; font-size: 1rem; cursor: pointer; transition: background 0.2s, color 0.2s; color: rgb(107 114 128); }
+    .tab-btn.active { background: #000; color: white; box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .menu-grid { display: grid; gap: 2rem; }
+    @media (min-width: 768px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .menu-grid { grid-template-columns: repeat(3, 1fr); } }
+    .menu-card { background-color: var(--color-primary-dark); border-radius: 0.75rem; transition: transform 0.3s ease, box-shadow 0.3s ease; border: none; }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+    .card-header { padding: 1.5rem; }
+    .card-title-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+    .card-title { font-size: 1.25rem; font-weight: 600; color: #000; letter-spacing: -0.025em; }
+    .badge-veg { display: inline-flex; align-items: center; border: 1px solid #bbf7d0; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600; border-radius: calc(0.5rem - 2px); background: rgb(220 252 231); color: rgb(22 101 52); }
+    .badge-nonveg { display: inline-flex; align-items: center; border: 1px solid transparent; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600; border-radius: calc(0.5rem - 2px); background: rgb(254 226 226); color: rgb(153 27 27); }
+    .badge-veg svg, .badge-nonveg svg { width: 0.75rem; height: 0.75rem; margin-right: 0.25rem; }
+    .card-desc { color: rgb(55 65 81); font-size: 0.875rem; line-height: 1.625; }
+    .card-footer { padding: 0 1.5rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .price-label { font-size: 0.75rem; color: rgb(75 85 99); }
+    .price { font-size: 1.125rem; font-weight: 700; color: #000; }
+
+    /* ===== LOCATION SECTION ===== */
+    .location-section { padding: 6rem 0; background-color: var(--color-primary); }
+    .location-grid { display: grid; gap: 3rem; align-items: flex-start; }
+    @media (min-width: 1024px) { .location-grid { grid-template-columns: repeat(2, 1fr); } }
+    .location-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+    .location-card { background: white; border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); transition: box-shadow 0.3s ease; }
+    .location-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .location-card-inner { padding: 2rem; display: flex; align-items: flex-start; gap: 1rem; }
+    .location-icon { background: #000; color: white; padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0; }
+    .location-icon svg { width: 1.5rem; height: 1.5rem; }
+    .location-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: #000; }
+    .location-card p { color: rgb(55 65 81); font-size: 1rem; line-height: 1.625; }
+    .location-card a { color: rgb(55 65 81); font-size: 1.125rem; transition: color 0.2s; display: block; }
+    .location-card a:hover { color: #000; }
+    .instagram-row { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgb(229 231 235); margin-top: 0.75rem; }
+    .instagram-row svg { width: 1.25rem; height: 1.25rem; color: rgb(55 65 81); }
+    .instagram-row a { font-size: 1rem; }
+    .map-container { background: white; border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); overflow: hidden; }
+    .map-link { display: block; position: relative; width: 100%; height: 500px; }
+    .map-link iframe { width: 100%; height: 100%; border: 0; pointer-events: none; }
+    .map-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0); display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .map-link:hover .map-overlay { background: rgba(0,0,0,0.1); }
+    .map-overlay span { opacity: 0; background: white; padding: 0.5rem 1rem; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); color: #000; font-weight: 500; transition: opacity 0.2s; }
+    .map-link:hover .map-overlay span { opacity: 1; }
+    .directions-btn-wrap { margin-top: 1.5rem; text-align: center; }
+    .directions-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: #000; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s; }
+    .directions-btn:hover { background: rgb(31 41 55); }
+    .directions-btn svg { width: 1.25rem; height: 1.25rem; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: #000; color: white; padding: 4rem 0; }
+    .footer-grid { display: grid; gap: 3rem; margin-bottom: 3rem; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
+    .footer h3 { font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; }
+    .footer h4 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+    .footer p, .footer a, .footer span { color: rgb(209 213 219); line-height: 1.625; }
+    .footer ul { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer ul li { display: flex; align-items: center; gap: 0.75rem; }
+    .footer ul li.items-start { align-items: flex-start; }
+    .footer ul li svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+    .footer ul li a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid rgb(55 65 81); padding-top: 2rem; display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+    @media (min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; } }
+    .footer-bottom p { font-size: 0.875rem; color: rgb(156 163 175); }
+  </style>
+</head>
+<body>
+<div class="App">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-row">
+        <div class="logo">
+          <h1 class="serif-text">House of Classmates</h1>
+        </div>
+        <nav class="desktop-nav">
+          <button class="nav-link" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menu</button>
+          <button class="btn-primary" onclick="window.location='tel:8114081139'">Call Now</button>
+        </nav>
+        <button class="mobile-menu-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-title">House of <br><span class="serif-text">Classmates</span></h1>
+            <p class="hero-subtitle">Where every meal feels like a reunion. Your favorite college hangout serving delicious pizzas, burgers, momos, and more!</p>
+            <div class="hero-buttons">
+              <button class="btn-hero-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+              <button class="btn-hero-secondary" onclick="window.location='tel:8114081139'">Call to Order</button>
+            </div>
+            <div class="info-cards">
+              <div class="info-card">
+                <div class="icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <p class="info-label">Call Us</p>
+                  <p class="info-value">8114081139</p>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <p class="info-label">Open Daily</p>
+                  <p class="info-value">11 AM – 11 PM</p>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <p class="info-label">Location</p>
+                  <p class="info-value">Karjat</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative;">
+            <div class="hero-image-wrapper">
+              <img alt="Restaurant ambiance" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80">
+              <div class="floating-badge">
+                <p>Student Favorite</p>
+                <p>Since 2022</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="menu-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title serif-text">Our Menu</h2>
+          <p class="section-subtitle">Explore our diverse menu crafted for college students who love great food</p>
+        </div>
+        <div class="filter-controls">
+          <button class="btn-primary" onclick="filterMenu('all')">All Items</button>
+          <button class="btn-secondary" style="padding:0.5rem 1rem;display:inline-flex;align-items:center;gap:0.5rem;" onclick="filterMenu('veg')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            Vegetarian
+          </button>
+          <button class="btn-secondary" style="padding:0.5rem 1rem;display:inline-flex;align-items:center;gap:0.5rem;" onclick="filterMenu('nonveg')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/></svg>
+            Non-Vegetarian
+          </button>
+        </div>
+        <div class="tabs-scroll">
+          <div class="tabs-list" id="tabs">
+            <button class="tab-btn active" onclick="switchTab('pizza', this)">Pizza</button>
+            <button class="tab-btn" onclick="switchTab('burgers', this)">Burgers</button>
+            <button class="tab-btn" onclick="switchTab('pasta', this)">Pasta</button>
+            <button class="tab-btn" onclick="switchTab('sandwiches', this)">Sandwiches</button>
+            <button class="tab-btn" onclick="switchTab('appetizers', this)">Appetizers</button>
+            <button class="tab-btn" onclick="switchTab('momos', this)">Momos</button>
+            <button class="tab-btn" onclick="switchTab('munchies', this)">Munchies</button>
+            <button class="tab-btn" onclick="switchTab('dips', this)">Extra Dips</button>
+            <button class="tab-btn" onclick="switchTab('shakes', this)">Shakes</button>
+            <button class="tab-btn" onclick="switchTab('beverages', this)">Beverages</button>
+          </div>
+        </div>
+
+        <div id="tab-pizza" class="tab-content active">
+          <div class="menu-grid" id="pizza-grid"></div>
+        </div>
+        <div id="tab-burgers" class="tab-content"><div class="menu-grid" id="burgers-grid"></div></div>
+        <div id="tab-pasta" class="tab-content"><div class="menu-grid" id="pasta-grid"></div></div>
+        <div id="tab-sandwiches" class="tab-content"><div class="menu-grid" id="sandwiches-grid"></div></div>
+        <div id="tab-appetizers" class="tab-content"><div class="menu-grid" id="appetizers-grid"></div></div>
+        <div id="tab-momos" class="tab-content"><div class="menu-grid" id="momos-grid"></div></div>
+        <div id="tab-munchies" class="tab-content"><div class="menu-grid" id="munchies-grid"></div></div>
+        <div id="tab-dips" class="tab-content"><div class="menu-grid" id="dips-grid"></div></div>
+        <div id="tab-shakes" class="tab-content"><div class="menu-grid" id="shakes-grid"></div></div>
+        <div id="tab-beverages" class="tab-content"><div class="menu-grid" id="beverages-grid"></div></div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="location-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title serif-text">Visit Us</h2>
+          <p class="section-subtitle" style="color:rgb(55 65 81);">Come experience the best food and ambiance in Karjat</p>
+        </div>
+        <div class="location-grid">
+          <div class="location-cards">
+            <div class="location-card">
+              <div class="location-card-inner">
+                <div class="location-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <h3>Address</h3>
+                  <p>Shop No 1, Neminath Heights,<br>Mudre, Karjat,<br>Maharashtra 410201</p>
+                </div>
+              </div>
+            </div>
+            <div class="location-card">
+              <div class="location-card-inner">
+                <div class="location-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <h3>Hours of Operation</h3>
+                  <p><strong>Open Daily</strong><br>11:00 AM – 11:00 PM<br><span style="font-size:0.875rem;color:rgb(75 85 99);">All days of the week</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="location-card">
+              <div class="location-card-inner">
+                <div class="location-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <h3>Contact Us</h3>
+                  <a href="tel:8114081139">+91 8114081139</a>
+                  <p style="font-size:0.875rem;color:rgb(75 85 99);">Call for reservations or inquiries</p>
+                  <div class="instagram-row">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    <a href="https://www.instagram.com/hoc_karjat" target="_blank" rel="noopener noreferrer">@hoc_karjat</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="map-container">
+              <a href="https://maps.app.goo.gl/AvPkjxoGGqFv4bhh6?g_st=ac" target="_blank" rel="noopener noreferrer" class="map-link">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60550.98765432109!2d73.32!3d18.91!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7e9f0b8f0b8f0%3A0x1234567890abcdef!2sShop%20No%201%2C%20Neminath%20Heights%2C%20Mudre%2C%20Karjat%2C%20Maharashtra%20410201!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                  width="100%" height="500" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  title="House of Classmates Location">
+                </iframe>
+                <div class="map-overlay">
+                  <span>Click to Open in Google Maps</span>
+                </div>
+              </a>
+            </div>
+            <div class="directions-btn-wrap">
+              <a href="https://maps.app.goo.gl/AvPkjxoGGqFv4bhh6?g_st=ac" target="_blank" rel="noopener noreferrer" class="directions-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                Get Directions
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="serif-text">House of Classmates</h3>
+          <p>Your favorite college hangout in Karjat. Serving delicious food with love since 2022.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul style="flex-direction:column;">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#location">Location</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <ul>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.25rem;height:1.25rem;flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:8114081139">+91 8114081139</a>
+            </li>
+            <li class="items-start">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.25rem;height:1.25rem;flex-shrink:0;margin-top:0.25rem;"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Shop No 1, Neminath Heights, Mudre, Karjat, Maharashtra 410201</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.25rem;height:1.25rem;flex-shrink:0;"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <a href="https://www.instagram.com/hoc_karjat" target="_blank" rel="noopener noreferrer">@hoc_karjat</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 House of Classmates. All rights reserved.</p>
+        <p>Open Daily: 11 AM – 11 PM</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // ===== MENU DATA =====
+
+  const menuData = {
+    pizza: [
+      { name: 'Margherita Pizza', desc: 'Freshly baked pizza topped with pizza sauce, mozzarella and basil', price: '₹129/159', veg: true },
+      { name: 'Golden Delight Pizza', desc: 'Freshly baked pizza topped with pizza sauce, american corn, black olives and mozzarella cheese', price: '₹139/169', veg: true },
+      { name: 'Three Chess Pizza', desc: 'Freshly baked pizza topped with pizza sauce and three different types of cheese', price: '₹149/179', veg: true },
+      { name: 'Farmhouse Pizza', desc: 'Freshly baked pizza topped with pizza sauce, all exotic veggies, jalapeños and mozzarella cheese', price: '₹159/189', veg: true },
+      { name: 'Hawaiian Supreme Veggie Pizza', desc: 'Freshly baked pizza topped with pizza sauce, veggies, grilled peri-peri pineapple cubes and mozzarella cheese', price: '₹159/189', veg: true },
+      { name: 'Tandoori Paneer Pizza', desc: 'Freshly baked pizza topped with pizza sauce, tandoori paneer, onion, tandoori mayo, paprika slices and mozzarella cheese', price: '₹169/199', veg: true },
+      { name: 'HOC Special Garden Pizza', desc: 'Freshly baked pizza topped with pizza sauce, veggies and paneer tossed in pesto sauce, jalapeños, grilled bell peppers and mozzarella cheese', price: '₹179/209', veg: true },
+      { name: 'Chicken Peri-Peri Sausage Pizza', desc: 'Freshly baked pizza topped with pizza sauce, smoked chicken sausages, grilled bell peppers and mozzarella cheese', price: '₹139/169', veg: false },
+      { name: 'Tandoori Chicken Pizza', desc: 'Freshly baked pizza topped with pizza sauce, chicken tikka, onion, tandoori mayo, paprika and mozzarella cheese', price: '₹169/199', veg: false },
+      { name: 'BBQ Chicken Pizza', desc: 'Freshly baked pizza topped with pizza sauce, BBQ grilled chicken, black olives, jalapeños and mozzarella cheese', price: '₹169/199', veg: false },
+      { name: 'Mexicana Chicken Pizza', desc: 'Freshly baked pizza topped with pizza sauce, spicy grilled chicken, paprika, grilled bell peppers and mozzarella cheese', price: '₹169/199', veg: false },
+      { name: 'Pesto Chicken Pizza', desc: 'Freshly baked pizza topped with pizza sauce, chicken tossed in pesto sauce, basil and mozzarella cheese', price: '₹169/209', veg: false },
+      { name: 'Italiano Chicken Pizza', desc: 'Freshly baked pizza topped with pizza sauce, grilled chicken, black olives, cheese sauce and mozzarella cheese', price: '₹169/209', veg: false },
+      { name: 'Chicken Overload Pizza', desc: 'Freshly baked pizza topped with tomato sauce, chicken sausages, chicken ham, grilled in-house chicken and mozzarella cheese', price: '₹179/219', veg: false },
+      { name: 'HOC Special Seekh Kebab Pizza', desc: 'Freshly baked pizza topped with pizza sauce, smoked chicken seekh kebab, onion, grilled bell peppers and mozzarella cheese', price: '₹189/229', veg: false },
+    ],
+    burgers: [
+      { name: 'Simply Aloo Tikki Burger', desc: 'Basic aloo tikki with lettuce, tomato onion and mayo.', price: '₹59', veg: true },
+      { name: 'Classic Veggie Burger', desc: 'Veggie patty with lettuce, tomato, caramelised onion and in-house dressing.', price: '₹69', veg: true },
+      { name: 'Peri-Peri Veggie Burger', desc: 'Spicy veggie patty with lettuce, jalapeños, grilled bell pepper and peri-peri mayo.', price: '₹79', veg: true },
+      { name: 'Tandoori Paneer Burger', desc: 'Crispy fried paneer slice with lettuce, paprika, laccha onion and tandoori mayo.', price: '₹109', veg: true },
+      { name: 'Cheesy Burst Veggie Burger', desc: 'Veggie patty topped with cheese slice, caramelised onion, lettuce, cheese sauce and cheesy mayo.', price: '₹129', veg: true },
+      { name: 'HOC Exotic Veggie Double Decker Burger', desc: 'Double layered veggie patty topped with caramelised onion, lettuce, in-house dressing, jalapeños and cheesy mayo.', price: '₹139', veg: true },
+      { name: 'Classic Chicken Burger', desc: 'Grilled chicken patty with lettuce, tomato, caramelised onion and in-house dressing.', price: '₹89', veg: false },
+      { name: 'Peri-Peri Chicken Burger', desc: 'Spicy chicken patty with lettuce, jalapeños, grilled bell pepper and peri-peri mayo.', price: '₹99', veg: false },
+      { name: 'Tandoori Chicken Burger', desc: 'Crispy fried chicken slice with lettuce, paprika, laccha onion and tandoori mayo.', price: '₹109', veg: false },
+      { name: 'Cheesy Burst Chicken Burger', desc: 'Chicken patty topped with cheese slice, caramelised onion, lettuce, cheese sauce and cheesy mayo.', price: '₹139', veg: false },
+      { name: 'Desi Seekh Kebab Burger', desc: 'Grilled buttery seekh kebab topped with lettuce, laccha onion, paprika and in-house mayo and tandoori mayo.', price: '₹139', veg: false },
+      { name: 'HOC Spl. Double Decker Burger', desc: 'One layer chicken patty and crispy fried chicken slice layered with lettuce, cheese slice, jalapeños, caramelised onion, grilled bell-pepper and in-house mayo.', price: '₹169', veg: false },
+    ],
+    pasta: [
+      { name: 'Veg Alfredo / White Sauce Pasta', desc: '', price: '₹139', veg: true },
+      { name: 'Veg Marinara / Red Sauce Pasta', desc: '', price: '₹139', veg: true },
+      { name: 'Veg Pesto Sauce Pasta', desc: '', price: '₹149', veg: true },
+      { name: 'Veg Parma Rosa / Pink Sauce Pasta', desc: '', price: '₹149', veg: true },
+      { name: 'Chicken Alfredo / White Sauce Pasta', desc: '', price: '₹169', veg: false },
+      { name: 'Chicken Marinara / Red Sauce Pasta', desc: '', price: '₹169', veg: false },
+      { name: 'Chicken Pesto Sauce Pasta', desc: '', price: '₹179', veg: false },
+      { name: 'Chicken Parma Rosa / Pink Sauce Pasta', desc: '', price: '₹179', veg: false },
+    ],
+    sandwiches: [
+      { name: 'Veggie Classic Sandwich', desc: '', price: '₹79', veg: true },
+      { name: 'Masala Veggie Sandwich', desc: '', price: '₹89', veg: true },
+      { name: 'Italian Cheesy Veggie Sandwich', desc: '', price: '₹109', veg: true },
+      { name: 'Desi Paneer Tandoori Sandwich', desc: '', price: '₹109', veg: true },
+      { name: 'HOC Spl. Spicy Cheesy Veggie Sandwich', desc: '', price: '₹119', veg: true },
+      { name: 'Classic Chicken Sandwich', desc: '', price: '₹89', veg: false },
+      { name: 'Peri-Peri Chicken Sandwich', desc: '', price: '₹99', veg: false },
+      { name: 'Italian Cheesy Chicken Sandwich', desc: '', price: '₹129', veg: false },
+      { name: 'Desi Chicken Tandoori Sandwich', desc: '', price: '₹129', veg: false },
+      { name: 'HOC Spl. Seekh Kebab Sandwich', desc: '', price: '₹139', veg: false },
+    ],
+    appetizers: [
+      { name: 'Garlic Bread', desc: '', price: '₹89', veg: true },
+      { name: 'Cheese Garlic Bread', desc: '', price: '₹99', veg: true },
+      { name: 'Cheese Chilli Toast', desc: '', price: '₹99', veg: true },
+      { name: 'Cheesy Baked Fries', desc: '', price: '₹109', veg: true },
+      { name: 'Veg Baked Nachos', desc: '', price: '₹119', veg: true },
+      { name: 'Veg Bruschetta', desc: '', price: '₹129', veg: true },
+      { name: 'Mushroom Bruschetta', desc: '', price: '₹139', veg: true },
+      { name: 'Corn Cheese Balls', desc: '', price: '₹149', veg: true },
+      { name: 'Veg Jalapeños Poppers', desc: '', price: '₹159', veg: true },
+      { name: 'Chicken Loaded Fries', desc: '', price: '₹149', veg: false },
+      { name: 'Chicken Baked Nachos', desc: '', price: '₹159', veg: false },
+      { name: 'Chicken Bruschetta', desc: '', price: '₹159', veg: false },
+      { name: 'Peri-Peri Chicken Cheese Croquettes', desc: '', price: '₹169', veg: false },
+      { name: 'Peri-Peri Fried Wings', desc: '', price: '₹179', veg: false },
+      { name: 'Roasted BBQ Wings', desc: '', price: '₹179', veg: false },
+      { name: 'Jamaican Jerk Roasted Chicken Wings', desc: '', price: '₹179', veg: false },
+      { name: 'Peri-Peri Chicken Strips', desc: '', price: '₹189', veg: false },
+      { name: 'HOC Spl. Chicken Loaded Basket', desc: '', price: '₹229', veg: false },
+    ],
+    momos: [
+      { name: 'Fried Momos (6 pcs)', desc: '', price: '₹89', veg: true },
+      { name: 'Peri-Peri Fried Momos (6 pcs)', desc: '', price: '₹99', veg: true },
+      { name: 'Cheesy Fried Momos (6 pcs)', desc: '', price: '₹129', veg: true },
+      { name: 'Szechuan Fried Momos (6 pcs)', desc: '', price: '₹139', veg: true },
+      { name: 'Chicken Fried Momos (6 pcs)', desc: '', price: '₹99', veg: false },
+      { name: 'Chicken Peri-Peri Fried Momos (6 pcs)', desc: '', price: '₹109', veg: false },
+      { name: 'Chicken Cheesy Fried Momos (6 pcs)', desc: '', price: '₹139', veg: false },
+      { name: 'Chicken Szechuan Fried Momos (6 pcs)', desc: '', price: '₹149', veg: false },
+    ],
+    munchies: [
+      { name: 'Simply Salted Fries', desc: '', price: '₹59', veg: true },
+      { name: 'Peri-Peri Sprinkle Fries', desc: '', price: '₹69', veg: true },
+      { name: 'Chilli Garlic Sprinkle Fries', desc: '', price: '₹69', veg: true },
+      { name: 'Cheesy Sprinkled Fries', desc: '', price: '₹79', veg: true },
+      { name: 'Classic Nachos', desc: '', price: '₹99', veg: true },
+      { name: 'Chicken Popcorn', desc: '', price: '₹139', veg: false },
+    ],
+    dips: [
+      { name: 'Garlic Mayo', desc: '', price: '₹29', veg: true },
+      { name: 'Tandoori Mayo', desc: '', price: '₹29', veg: true },
+      { name: 'Peri-Peri Mayo', desc: '', price: '₹29', veg: true },
+      { name: 'Cheesy Mayo', desc: '', price: '₹29', veg: true },
+      { name: 'Chipotle Mayo', desc: '', price: '₹29', veg: true },
+    ],
+    shakes: [
+      { name: 'Cold Coffee', desc: '', price: '₹79', veg: true },
+      { name: 'Strawberry Shake', desc: '', price: '₹79', veg: true },
+      { name: 'Chocolate Shake', desc: '', price: '₹89', veg: true },
+      { name: 'Cookies & Cream Shake', desc: '', price: '₹89', veg: true },
+      { name: 'Butterscotch Shake', desc: '', price: '₹89', veg: true },
+      { name: 'Mocha Chocolate Shake', desc: '', price: '₹89', veg: true },
+    ],
+    beverages: [
+      { name: 'Pepsi', desc: '', price: '₹40/20', veg: true },
+      { name: 'Thums-up', desc: '', price: '₹40/20', veg: true },
+      { name: 'Sprite', desc: '', price: '₹40/20', veg: true },
+      { name: 'Coca-Cola', desc: '', price: '₹40/20', veg: true },
+    ],
+  };
+
+  const vegSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
+  const nonvegSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/></svg>`;
+
+  function makeCard(item) {
+    const badge = item.veg
+      ? `<span class="badge-veg">${vegSVG} Veg</span>`
+      : `<span class="badge-nonveg">${nonvegSVG} Non-Veg</span>`;
+    const desc = item.desc ? `<div class="card-desc">${item.desc}</div>` : '';
+    return `
+      <div class="menu-card" data-veg="${item.veg}">
+        <div class="card-header">
+          <div class="card-title-row">
+            <div class="card-title">${item.name}</div>
+            ${badge}
+          </div>
+          ${desc}
+        </div>
+        <div class="card-footer">
+          <div>
+            <p class="price">${item.price}</p>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // Render all grids
+  Object.keys(menuData).forEach(tab => {
+    const el = document.getElementById(tab + '-grid');
+    if (el) el.innerHTML = menuData[tab].map(makeCard).join('');
+  });
+
+  // Tab switching
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+    currentFilter = 'all';
+  }
+
+  // Filter
+  let currentFilter = 'all';
+  function filterMenu(type) {
+    currentFilter = type;
+    document.querySelectorAll('.menu-card').forEach(card => {
+      if (type === 'all') { card.style.display = ''; }
+      else if (type === 'veg') { card.style.display = card.dataset.veg === 'true' ? '' : 'none'; }
+      else if (type === 'nonveg') { card.style.display = card.dataset.veg === 'false' ? '' : 'none'; }
+    });
+  }
+</script>
+
+</body>
+</html>
